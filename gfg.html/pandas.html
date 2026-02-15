@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandas Mastery Guide</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; }
+        .sidebar { height: 100vh; position: fixed; top: 0; left: 0; padding: 20px; background: #ffffff; border-right: 1px solid #dee2e6; overflow-y: auto; width: 260px; z-index: 1000; }
+        .content { margin-left: 260px; padding: 40px; }
+        /* Fixed code block styling for better readability */
+        pre { background: #1e1e1e; color: #dcdcdc; padding: 20px; border-radius: 8px; font-family: 'Consolas', monospace; margin-bottom: 25px; white-space: pre-wrap; word-wrap: break-word; }
+        .section-card { background: white; padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 40px; }
+        h2 { color: #150458; border-left: 5px solid #0d6efd; padding-left: 15px; margin-bottom: 20px; }
+        .nav-link { color: #495057; padding: 10px 15px; transition: 0.3s; }
+        .nav-link:hover { background: #f0f7ff; color: #0d6efd; border-radius: 8px; }
+        .keyword { color: #569cd6; } .comment { color: #6a9955; } .string { color: #ce9178; }
+    </style>
+</head>
+<body>
+
+<div class="sidebar d-none d-md-block">
+    <h4 class="mb-4 text-primary fw-bold">Pandas Mastery</h4>
+    <nav class="nav flex-column">
+        <a class="nav-link" href="#intro">1. Introduction</a>
+        <a class="nav-link" href="#series">2. Pandas Series</a>
+        <a class="nav-link" href="#dataframe">3. DataFrames</a>
+        <a class="nav-link" href="#io">4. Data Input/Output</a>
+        <a class="nav-link" href="#cleaning">5. Data Cleaning</a>
+        <a class="nav-link" href="#indexing">6. Indexing & Selecting</a>
+        <a class="nav-link" href="#merging">7. GroupBy & Merging</a>
+    </nav>
+</div>
+
+<div class="content">
+    <div class="container-fluid">
+
+        <section id="intro" class="section-card">
+            <h2>1. Introduction & Setup</h2>
+            <p>Pandas is an open-source library used for data manipulation and analysis. It is built on top of NumPy, making it incredibly fast for large datasets.</p>
+            <pre><code><span class="comment"># Install via terminal</span>
+pip install pandas
+
+<span class="comment"># Standard way to import</span>
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np</code></pre>
+        </section>
+
+        <section id="series" class="section-card">
+            <h2>2. Pandas Series</h2>
+            <p>A Series is a one-dimensional labeled array capable of holding any data type (integers, strings, etc.).</p>
+            <pre><code><span class="comment"># Creating a Series from a list</span>
+data = [10, 20, 30, 40]
+s = pd.Series(data, index=['a', 'b', 'c', 'd'])
+
+<span class="comment"># Accessing elements</span>
+print(s['b'])  <span class="comment"># Returns 20</span>
+
+<span class="comment"># Basic Operations</span>
+print(s + 5)   <span class="comment"># Adds 5 to every element</span></code></pre>
+        </section>
+
+        <section id="dataframe" class="section-card">
+            <h2>3. Pandas DataFrames</h2>
+            <p>A DataFrame is a 2D size-mutable, tabular data structure with labeled axes (rows and columns). Think of it like a SQL table or an Excel spreadsheet.</p>
+            <pre><code><span class="comment"># Creating a DataFrame</span>
+data = {
+    'Name': ['Alice', 'Bob', 'Charlie', 'David'],
+    'Age': [25, 30, 35, 40],
+    'Score': [85, 90, 75, 80]
+}
+df = pd.DataFrame(data)
+
+<span class="comment"># Inspecting Data</span>
+print(df.head(2))    <span class="comment"># Shows first 2 rows</span>
+print(df.describe()) <span class="comment"># Shows statistical summary</span></code></pre>
+        </section>
+
+        <section id="io" class="section-card">
+            <h2>4. Data Input and Output</h2>
+            <p>Pandas supports various file formats for reading and writing data, including CSV, Excel, and JSON.</p>
+            <pre><code><span class="comment"># Reading a CSV file</span>
+df = pd.read_csv('dataset.csv')
+
+<span class="comment"># Writing to an Excel file</span>
+df.to_excel('output.xlsx', index=False)
+
+<span class="comment"># Reading from JSON</span>
+df_json = pd.read_json('data.json')</code></pre>
+        </section>
+
+        <section id="cleaning" class="section-card">
+            <h2>5. Data Cleaning</h2>
+            <p>Cleaning involves handling missing values (NaN) and removing duplicates to ensure data quality.</p>
+            <pre><code><span class="comment"># Handling Missing Data</span>
+df.isnull().sum()        <span class="comment"># Count nulls</span>
+df.dropna()              <span class="comment"># Remove rows with nulls</span>
+df.fillna(0, inplace=True) <span class="comment"># Replace nulls with 0</span>
+
+<span class="comment"># Removing Duplicates</span>
+df.drop_duplicates(inplace=True)</code></pre>
+        </section>
+
+        <section id="indexing" class="section-card">
+            <h2>6. Indexing & Selecting</h2>
+            <p>Pandas provides <code>.loc</code> for label-based indexing and <code>.iloc</code> for integer-position based indexing.</p>
+            <pre><code><span class="comment"># Select by Label (.loc)</span>
+print(df.loc[0, 'Name']) 
+
+<span class="comment"># Select by Position (.iloc)</span>
+print(df.iloc[0:2, 0:2]) 
+
+<span class="comment"># Boolean Indexing (Filtering)</span>
+filtered_df = df[df['Age'] > 30]</code></pre>
+        </section>
+
+        <section id="merging" class="section-card">
+            <h2>7. GroupBy & Merging</h2>
+            <p>GroupBy allows you to split data into groups and apply functions like mean or sum. Merging allows you to join different DataFrames together.</p>
+            <pre><code><span class="comment"># Grouping data</span>
+avg_age = df.groupby('Name')['Age'].mean()
+
+<span class="comment"># Merging two DataFrames</span>
+df3 = pd.merge(df1, df2, on='ID', how='inner')</code></pre>
+        </section>
+
+        <footer class="text-center text-muted mt-5">
+            <p>Source: GeeksforGeeks Pandas Tutorial Documentation</p>
+        </footer>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Quiz - 60 Second Challenge</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f7f6; }
+        .navbar { background-color: #28a745; padding: 15px; }
+        .navbar-brand, .nav-link { color: white !important; font-weight: bold; }
+        
+        .quiz-container { max-width: 800px; margin: 40px auto; }
+        .quiz-card { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        
+        .timer-box { 
+            font-size: 1.5rem; 
+            font-weight: bold; 
+            color: #d9534f; 
+            text-align: center; 
+            margin-bottom: 20px; 
+            padding: 10px;
+            border: 2px solid #d9534f;
+            border-radius: 10px;
+            display: inline-block;
+            min-width: 200px;
+        }
+
+        .question-block { margin-top: 25px; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+        .question-text { font-size: 1.2rem; font-weight: 600; color: #2c3e50; }
+        .code-snippet { background: #272822; color: #f8f8f2; padding: 10px; border-radius: 5px; font-family: monospace; display: block; margin: 10px 0; }
+        
+        .form-check { margin: 10px 0; cursor: pointer; }
+        #result-area { display: none; margin-top: 30px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">CodeMaster</a>
+        <div class="ms-auto">
+            <a class="nav-link btn btn-outline-light px-4" href="index.html">Home</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container quiz-container">
+    <div class="quiz-card">
+        <h1 class="text-center mb-4">Python 60s Challenge</h1>
+        
+        <div class="text-center">
+            <div class="timer-box">Time Left: <span id="timer">60</span>s</div>
+        </div>
+
+        <form id="quizForm">
+            <div class="question-block">
+                <div class="question-text">1. What is the output of this slice?</div>
+                <code class="code-snippet">nums = [1, 2, 3, 4, 5]<br>print(nums[1:4])</code>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q1" value="wrong"> [1, 2, 3]</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q1" value="correct"> [2, 3, 4]</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q1" value="wrong"> [2, 3, 4, 5]</div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">2. Which function converts a string to a list of words?</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q2" value="wrong"> .join()</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q2" value="correct"> .split()</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q2" value="wrong"> .list()</div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">3. What does <code>list(set([1, 2, 2, 3]))</code> return?</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q3" value="correct"> [1, 2, 3]</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q3" value="wrong"> [1, 2, 2, 3]</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q3" value="wrong"> Error</div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">4. How do you start a <code>for</code> loop to repeat 5 times?</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q4" value="wrong"> for x in 5:</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q4" value="correct"> for x in range(5):</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q4" value="wrong"> for x in range(1, 5):</div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">5. What is the value of <code>bool([])</code>?</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q5" value="wrong"> True</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q5" value="correct"> False</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q5" value="wrong"> Error</div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">6. Which keyword allows access to a global variable inside a function?</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q6" value="correct"> global</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q6" value="wrong"> var</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q6" value="wrong"> extern</div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">7. What is the result of <code>10 // 3</code>?</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q7" value="correct"> 3</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q7" value="wrong"> 3.33</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q7" value="wrong"> 1</div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">8. Which method adds an element to the <strong>end</strong> of a list?</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q8" value="correct"> .append()</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q8" value="wrong"> .insert()</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q8" value="wrong"> .add()</div>
+            </div>
+
+            <div class="text-center mt-5">
+                <button type="button" class="btn btn-success btn-lg px-5" onclick="submitQuiz()">Finish Quiz</button>
+            </div>
+        </form>
+
+        <div id="result-area" class="text-center">
+            <h3>Quiz Result</h3>
+            <h1 class="display-4 text-success"><span id="score">0</span> / 8</h1>
+            <p id="feedback" class="lead"></p>
+            <button class="btn btn-primary mt-3" onclick="location.reload()">Retry Quiz</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let timeLeft = 60; // Set to 60 seconds
+    const timerDisplay = document.getElementById('timer');
+    
+    // Start Countdown
+    const timerInterval = setInterval(() => {
+        timeLeft--;
+        timerDisplay.innerText = timeLeft;
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            alert("Time is up!");
+            submitQuiz();
+        }
+    }, 1000);
+
+    function submitQuiz() {
+        clearInterval(timerInterval);
+        
+        // Correct answer keys
+        const correctAnswers = {
+            q1: "correct", q2: "correct", q3: "correct", q4: "correct", 
+            q5: "correct", q6: "correct", q7: "correct", q8: "correct"
+        };
+
+        let score = 0;
+        const form = document.getElementById('quizForm');
+        
+        // Check each of the 8 questions
+        for (let i = 1; i <= 8; i++) {
+            const selected = form.querySelector(`input[name="q${i}"]:checked`);
+            if (selected && selected.value === "correct") {
+                score++;
+            }
+        }
+
+        // Display results and hide quiz
+        form.style.display = "none";
+        document.querySelector('.timer-box').style.display = "none";
+        document.getElementById('result-area').style.display = "block";
+        document.getElementById('score').innerText = score;
+
+        const feedback = document.getElementById('feedback');
+        if (score === 8) feedback.innerText = "Masterful! You got everything right.";
+        else if (score >= 5) feedback.innerText = "Great job! You know your Python.";
+        else feedback.innerText = "Keep studying! Try reviewing the Python Basics page.";
+    }
+</script>
+
+</body>
+</html>

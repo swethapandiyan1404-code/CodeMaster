@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CodeMaster | Pro Practice</title>
+    <style>
+        /* Base and Layout Styles */
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #f4f7f6; }
+        nav { background: #2f8d46; color: white; padding: 1rem 5%; display: flex; justify-content: space-between; }
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 20px; }
+
+        /* Practice Cards */
+        .practice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: relative; }
+        .tag { font-weight: bold; color: #2f8d46; font-size: 0.8rem; }
+        .solve-btn { background: #2f8d46; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+
+        /* The Challenge Overlay (Modal) */
+        #challengeOverlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center;
+        }
+        .challenge-box {
+            background: white; width: 80%; max-width: 600px; padding: 30px; border-radius: 12px;
+            text-align: center; position: relative;
+        }
+        #timer { font-size: 1.5rem; color: #e74c3c; font-weight: bold; margin-bottom: 20px; }
+        textarea { width: 100%; height: 150px; margin: 15px 0; font-family: monospace; padding: 10px; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">CodeMaster | Practice</div>
+    <div>Home &nbsp; Interview &nbsp; DSA</div>
+</nav>
+
+<div class="container">
+    <h2>Language Specific Challenges</h2>
+    
+    <div class="practice-grid">
+        <div class="card" data-lang="python">
+            <span class="tag">PYTHON</span>
+            <h3>NumPy Memory Efficiency</h3>
+            <p>Write a script to demonstrate why <strong>contiguous memory</strong> is faster than Python lists.</p>
+            <button class="solve-btn" onclick="startChallenge('NumPy Memory', 60)">Solve Problem (1 min)</button>
+        </div>
+
+        <div class="card" data-lang="python">
+            <span class="tag">PYTHON</span>
+            <h3>Vectorized Operations</h3>
+            <p>Perform a matrix dot product using <code>np.dot()</code> instead of loops.</p>
+            <button class="solve-btn" onclick="startChallenge('Vectorization', 45)">Solve Problem (45 sec)</button>
+        </div>
+
+        <div class="card" data-lang="cpp">
+            <span class="tag">C++</span>
+            <h3>STL Vector Sort</h3>
+            <p>Sort an array of 10 integers using the STL sort function.</p>
+            <button class="solve-btn" onclick="startChallenge('STL Sort', 90)">Solve Problem (90 sec)</button>
+        </div>
+    </div>
+</div>
+
+<div id="challengeOverlay">
+    <div class="challenge-box">
+        <h2 id="questTitle">Challenge Name</h2>
+        <div id="timer">Time Remaining: 00:00</div>
+        <p>Type your code solution below:</p>
+        <textarea placeholder="Write your code here..."></textarea>
+        <br>
+        <button class="solve-btn" onclick="submitSolution()">Submit Solution</button>
+        <button style="background:#999;" class="solve-btn" onclick="closeChallenge()">Cancel</button>
+    </div>
+</div>
+
+<script>
+    let timeLeft;
+    let timerInterval;
+
+    function startChallenge(title, seconds) {
+        document.getElementById('questTitle').innerText = title;
+        document.getElementById('challengeOverlay').style.display = 'flex';
+        timeLeft = seconds;
+        
+        // Start Countdown
+        timerInterval = setInterval(() => {
+            if(timeLeft <= 0) {
+                clearInterval(timerInterval);
+                alert("Time's Up! Challenge failed.");
+                closeChallenge();
+            } else {
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById('timer').innerText = 
+                    `Time Remaining: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                timeLeft--;
+            }
+        }, 1000);
+    }
+
+    function submitSolution() {
+        clearInterval(timerInterval);
+        alert("Solution Submitted Successfully!");
+        closeChallenge();
+    }
+
+    function closeChallenge() {
+        clearInterval(timerInterval);
+        document.getElementById('challengeOverlay').style.display = 'none';
+        document.querySelector('textarea').value = "";
+    }
+</script>
+
+</body>
+</html>

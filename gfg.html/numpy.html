@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NumPy Tutorial</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+<div class="logo">GeeksforGeeks</div>
+<div class="nav-links">
+<a href="index.html">Home</a>
+</div>
+</div>
+
+<div class="container">
+<h1>NumPy in Python</h1>
+
+<div class="code">
+import numpy as np
+arr = np.array([1,2,3])
+print(arr)
+</div>
+
+</div>
+</body>
+</html>
+<div class="container">
+    <div class="cards">
+        <div class="card">
+            <h3>What is NumPy?</h3>
+            <p>A core library for numerical computing in Python, built for handling large arrays and matrices efficiently.</p>
+            <ul>
+                <li><strong>ndarray:</strong> Fast n-dimensional arrays.</li>
+                <li><strong>Vectorization:</strong> No explicit loops needed.</li>
+                <li><strong>Speed:</strong> 10x to 100x faster than Python lists.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Linear Algebra</h3>
+            <p>Essential for machine learning and scientific computing.</p>
+            <code>res = np.dot(A, A) # Matrix Multiplication</code>
+            <ul>
+                <li>Matrix Inversion</li>
+                <li>Eigenvalues</li>
+                <li>Statistical Tools (Mean, Median)</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Random Generation</h3>
+            <p>Generate arrays with random values for simulations.</p>
+            <div class="code-box">
+                <code>np.random.rand(2,3)</code>
+            </div>
+            <p>Creates a 2x3 shape array with values between 0 and 1.</p>
+        </div>
+    </div>
+</div>
+
+    <section class="details-section">
+    <h2>Why Choose NumPy?</h2>
+    <div class="info-grid">
+        <div class="info-box">
+            <h4>Memory Efficiency</h4>
+            <p>NumPy uses <strong>contiguous memory</strong> storage. Unlike Python lists, which store pointers to objects, NumPy stores actual values in one block, making it much faster to access.</p>
+        </div>
+        <div class="info-box">
+            <h4>Vectorized Operations</h4>
+            <p>You can perform calculations on entire arrays at once without using <code>for</code> loops. This can be <strong>10 to 100 times faster</strong> than regular Python.</p>
+        </div>
+    </div>
+
+    <div class="code-demo">
+        <h4>Practical Example: Array Statistics</h4>
+        <p>Calculating the mean of an array is a single function call:</p>
+        <pre><code>
+import numpy as np
+n = np.array([9, 3, 3, 5])
+print(n.mean())  # Output: 5.0
+        </code></pre>
+    </div>
+</section>
+<section class="advanced-features">
+    <h2>Advanced NumPy Capabilities</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Broadcasting</h3>
+            <p>Apply operations across arrays of different shapes without manually replicating data.</p>
+            <div class="example-box">
+                <code>array * 2  # Scales entire array</code>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Library Integration</h3>
+            <p>Works seamlessly with the broader data science ecosystem:</p>
+            <ul class="library-list">
+                <li><strong>Pandas:</strong> For data manipulation.</li>
+                <li><strong>SciPy:</strong> For scientific computing.</li>
+                <li><strong>Scikit-learn:</strong> For machine learning.</li>
+                <li><strong>TensorFlow:</strong> For deep learning.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="stats-table-container">
+        <h3>Built-in Mathematical Functions</h3>
+        <p>NumPy provides ready-to-use functions for complex calculations:</p>
+        <table class="numpy-table">
+            <tr>
+                <th>Category</th>
+                <th>Functions</th>
+            </tr>
+            <tr>
+                <td>Aggregation</td>
+                <td>sum(), mean(), max(), min()</td>
+            </tr>
+            <tr>
+                <td>Linear Algebra</td>
+                <td>dot(), inv(), eig()</td>
+            </tr>
+            <tr>
+                <td>Transformations</td>
+                <td>Fourier transforms (fft)</td>
+            </tr>
+        </table>
+    </div>
+</section>

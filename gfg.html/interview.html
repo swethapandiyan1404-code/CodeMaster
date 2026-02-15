@@ -1,0 +1,124 @@
+<div class="question-block">
+    <h2>1. What is Python and what are its key features?</h2>
+    <p>Python is an interpreted, object-oriented, high-level programming language with dynamic semantics. Its high-level built-in data structures, combined with dynamic typing and dynamic binding, make it very attractive for Rapid Application Development.</p>
+    <ul>
+        <li><b>Interpreted:</b> Processed at runtime by the interpreter.</li>
+        <li><b>Dynamically Typed:</b> You don't need to declare variable types.</li>
+    </ul>
+    <pre><code># Example of dynamic typing
+x = 10       # x is an integer
+x = "Hello"  # Now x is a string
+print(f"Current value of x: {x}")</code></pre>
+</div>
+
+<div class="question-block">
+    <h2>2. What is a Dictionary and how do you manipulate it?</h2>
+    <p>A Dictionary in Python is an unordered collection of data values, used to store data values like a map. Unlike other Data Types that hold only a single value as an element, Dictionary holds a key-value pair.</p>
+    <pre><code># Creating and modifying a dictionary
+student = {"name": "John", "course": "Python"}
+
+# Adding a new key-value pair
+student["grade"] = "A"
+
+# Accessing values safely
+print(student.get("name")) 
+# Output: John</code></pre>
+</div>
+
+<div class="question-block">
+    <h2>3. Explain the difference between List and Tuple with examples.</h2>
+    <p>The main difference is <b>mutability</b>. Lists are great for collections that need to change, while Tuples are faster and safer for data that should stay constant (like coordinates or database settings).</p>
+    
+    <pre><code># List (Mutable)
+my_list = ["Apple", "Banana"]
+my_list.append("Cherry") # Works fine
+
+# Tuple (Immutable)
+my_tuple = ("Apple", "Banana")
+# my_tuple.append("Cherry") # This would raise an AttributeError</code></pre>
+</div>
+
+<div class="question-block">
+    <h2>4. What is List Comprehension and when should you use it?</h2>
+    <p>List comprehension offers a shorter syntax when you want to create a new list based on the values of an existing list. It is generally faster than using a standard for-loop.</p>
+    <pre><code># Standard way
+numbers = [1, 2, 3, 4, 5]
+evens = []
+for n in numbers:
+    if n % 2 == 0:
+        evens.append(n)
+
+# List Comprehension way
+evens_fast = [n for n in numbers if n % 2 == 0]
+print(evens_fast) # [2, 4]</code></pre>
+</div>
+
+<div class="question-block">
+    <h2>5. Purpose of the 'self' keyword in Python Classes?</h2>
+    <p>'self' represents the instance of the class. By using the 'self' keyword, we can access the attributes and methods of the class in python. It binds the attributes with the given arguments.</p>
+    <pre><code>class Employee:
+    def __init__(self, name, salary):
+        self.name = name   # instance variable
+        self.salary = salary
+
+    def display_info(self):
+        print(f"Employee: {self.name}, Salary: {self.salary}")
+
+emp1 = Employee("Alice", 50000)
+emp1.display_info()</code></pre>
+</div>
+
+<div class="question-block">
+    <h2>6. How do 'break', 'continue', and 'pass' differ?</h2>
+    <p><b>Break:</b> Terminates the loop entirely. <b>Continue:</b> Skips the current iteration. <b>Pass:</b> A null statement used as a placeholder.</p>
+    <pre><code>for i in range(1, 6):
+    if i == 3:
+        continue # Skips 3
+    if i == 5:
+        break    # Stops loop at 5
+    print(i) 
+# Output: 1, 2, 4</code></pre>
+</div>
+
+<div class="question-block">
+    <h2>7. How do you use *args and **kwargs in functions?</h2>
+    <p>These allow you to pass a variable number of arguments to a function. <code>*args</code> is for non-keyword arguments (tuples), and <code>**kwargs</code> is for keyword arguments (dictionaries).</p>
+    <pre><code>def multi_greet(*names, **details):
+    for name in names:
+        print(f"Hello {name}")
+    print(f"System Status: {details.get('status')}")
+
+multi_greet("Alice", "Bob", status="Active", version=2.0)</code></pre>
+</div>
+
+<div class="question-block">
+    <h2>8. What are Lambda Functions and why are they used?</h2>
+    <p>A lambda function is a small anonymous function. It can take any number of arguments, but can only have one expression. They are frequently used with <code>map()</code>, <code>filter()</code>, and <code>sorted()</code>.</p>
+    <pre><code># Sorting a list of tuples based on the second element
+points = [(1, 2), (4, 1), (5, -1), (2, 3)]
+points.sort(key=lambda x: x[1])
+print(points) # [(5, -1), (4, 1), (1, 2), (2, 3)]</code></pre>
+</div>
+
+<div class="question-block">
+    <h2>9. Explain Python Exception Handling (Try-Except-Finally).</h2>
+    <p>Errors can be handled using <code>try</code> blocks. The <code>except</code> block lets you handle the error, and <code>finally</code> executes code regardless of the result.</p>
+    <pre><code>try:
+    file = open("data.txt", "r")
+    content = file.read()
+except FileNotFoundError:
+    print("Error: The file does not exist.")
+finally:
+    print("Execution complete.") # Always runs</code></pre>
+</div>
+
+<div class="question-block">
+    <h2>10. How is Memory Managed in Python?</h2>
+    <p>Memory management in Python is handled by the <b>Python Memory Manager</b>. It uses a private heap containing all Python objects. It also features a <b>Garbage Collector</b> that uses reference counting to deallocate objects that are no longer in use.</p>
+    
+    <pre><code>import sys
+a = [1, 2, 3]
+b = a
+# Check reference count
+print(sys.getrefcount(a)) # Shows how many variables point to this list</code></pre>
+</div>

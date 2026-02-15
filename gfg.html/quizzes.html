@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Intermediate Quiz - CodeMaster</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa; }
+        .navbar { background-color: #28a745; padding: 15px; }
+        .navbar-brand, .nav-link { color: white !important; font-weight: bold; }
+        
+        .quiz-container { max-width: 850px; margin: 40px auto; }
+        .quiz-card { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        
+        /* Sticky Timer Bar */
+        .timer-container {
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+            background: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .timer-text { font-size: 1.4rem; font-weight: bold; color: #dc3545; }
+
+        .question-block { margin-bottom: 35px; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+        .question-text { font-size: 1.15rem; font-weight: 600; color: #2c3e50; margin-bottom: 15px; }
+        
+        .code-snippet { background: #f1f3f5; padding: 10px; border-radius: 5px; font-family: monospace; display: block; margin-bottom: 10px; color: #d63384; }
+        
+        #result-area { display: none; padding: 30px; border-radius: 10px; background: #e9f7ef; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">CodeMaster</a>
+        <div class="ms-auto">
+            <a class="nav-link btn btn-outline-light px-4" href="index.html">Home</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container quiz-container">
+    <div class="quiz-card">
+        <h2 class="text-center fw-bold mb-4">Python Intermediate Challenge</h2>
+
+        <div class="timer-container text-center">
+            <span class="timer-text">⏱ Time Remaining: <span id="time-display">90</span>s</span>
+        </div>
+
+        <form id="quizForm">
+            <div class="question-block">
+                <div class="question-text">1. What is the output of the following code?</div>
+                <code class="code-snippet">print("Python"[::-1])</code>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q1" value="wrong"> Python</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q1" value="correct"> nohtyP</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q1" value="wrong"> P</div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">2. Which method is used to remove all whitespace from both ends of a string?</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q2" value="wrong"> .trim()</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q2" value="correct"> .strip()</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q2" value="wrong"> .cut()</div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">3. What does the following list comprehension produce?</div>
+                <code class="code-snippet">[x*x for x in range(3)]</code>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q3" value="wrong"> [1, 4, 9]</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q3" value="correct"> [0, 1, 4]</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q3" value="wrong"> [0, 1, 2]</div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">4. How do you check if the key "age" exists in a dictionary named `user`?</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q4" value="wrong"> user.has("age")</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q4" value="correct"> "age" in user</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q4" value="wrong"> exists("age", user)</div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">5. What is the result of `type(lambda x: x)`?</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q5" value="correct"> &lt;class 'function'&gt;</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q5" value="wrong"> &lt;class 'lambda'&gt;</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q5" value="wrong"> &lt;class 'none'&gt;</div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">6. Which of the following is used to handle exceptions in Python?</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q6" value="wrong"> catch / throw</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q6" value="correct"> try / except</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q6" value="wrong"> do / error</div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">7. What is the default return value of a function that does not have a return statement?</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q7" value="wrong"> 0</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q7" value="correct"> None</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q7" value="wrong"> False</div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">8. What is the correct way to import the `pandas` library with an alias?</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q8" value="wrong"> import pandas as alias</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q8" value="correct"> import pandas as pd</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="q8" value="wrong"> using pandas as pd</div>
+            </div>
+
+            <div class="text-center">
+                <button type="button" class="btn btn-success btn-lg w-50" onclick="calculateScore()">Submit Answers</button>
+            </div>
+        </form>
+
+        <div id="result-area" class="text-center mt-4">
+            <h2 class="fw-bold">Quiz Complete!</h2>
+            <p class="fs-4">You scored <span id="final-score">0</span> out of 8</p>
+            <div id="feedback-msg" class="mb-3"></div>
+            <button class="btn btn-outline-success" onclick="location.reload()">Restart Quiz</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let secondsLeft = 90;
+    const timeDisplay = document.getElementById('time-display');
+
+    // Timer logic
+    const countdown = setInterval(() => {
+        secondsLeft--;
+        timeDisplay.innerText = secondsLeft;
+        if (secondsLeft <= 0) {
+            clearInterval(countdown);
+            alert("Time's up!");
+            calculateScore();
+        }
+    }, 1000);
+
+    // Score logic
+    function calculateScore() {
+        clearInterval(countdown);
+        let score = 0;
+        const totalQuestions = 8;
+        const form = document.getElementById('quizForm');
+        
+        // Loop through questions 1 to 8
+        for (let i = 1; i <= totalQuestions; i++) {
+            const answer = form.querySelector(`input[name="q${i}"]:checked`);
+            if (answer && answer.value === "correct") {
+                score++;
+            }
+        }
+
+        // Display results
+        form.style.display = "none";
+        document.querySelector('.timer-container').style.display = "none";
+        document.getElementById('result-area').style.display = "block";
+        document.getElementById('final-score').innerText = score;
+
+        const feedback = document.getElementById('feedback-msg');
+        if (score === 8) feedback.innerHTML = "<strong>Excellent!</strong> You have a strong grasp of Python.";
+        else if (score >= 5) feedback.innerHTML = "<strong>Good Job!</strong> You're getting there.";
+        else feedback.innerHTML = "<strong>Keep Learning!</strong> Review the intermediate concepts.";
+    }
+</script>
+
+</body>
+</html>
